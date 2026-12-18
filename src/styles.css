@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07080d;
+  --color-surface: #141820;
+  --color-fg: #f3ead8;
+  --color-muted: #a39886;
+  --color-gold: #d4b36a;
+  --color-steel: #8eb4d4;
+  --color-line: #2c313c;
+  --color-ember: #c45b3e;
+  --font-sans: "IBM Plex Sans KR", "Nanum Myeongjo", serif;
+  --font-display: "Nanum Myeongjo", "Songti SC", serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: #000;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
